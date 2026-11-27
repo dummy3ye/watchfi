@@ -1,0 +1,22 @@
+[package]
+name = "watchfi"
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.80"
+description = "A tiny terminal dashboard that watches your Wi-Fi: signal, speed, packets and drops"
+license = "MIT"
+readme = "README.md"
+repository = "https://github.com/dummy3ye/watchfi"
+keywords = ["wifi", "tui", "monitoring", "ratatui", "linux"]
+categories = ["command-line-utilities", "network-programming"]
+
+[dependencies]
+anyhow = "1.0.105"
+ratatui = "0.29"
+serde = { version = "1.0.229", features = ["derive"] }
+toml = "1.0.7"
+
+[profile.release]
+lto = "thin"
+codegen-units = 1
+strip = true
